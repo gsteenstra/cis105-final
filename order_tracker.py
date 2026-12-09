@@ -22,33 +22,68 @@ inventory = [
 ]
 
 # ---------- Daily totals ----------
-grand_total = 0
-for o in orders:
-    subtotal = o["qty"] * o["price"]
-    if o["member"]:
-        total = subtotal - subtotal * DISCOUNT
-    else:
-        total = subtotal
-    total = total + total * TAX
-    grand_total = grand_total + total
-    print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
+def calculate_total(order):
+    subtotal = order["qty"] * order["price"]
 
-print("Grand total: $" + str(round(grand_total, 2)))
-print("Average order: $" + str(round(grand_total / (len(orders), 2)))
+    if order["member"]:
+        subtotal = subtotal - subtotal * DISCOUNT
+
+    total = subtotal + subtotal * TAX
+    return total
+
+def daily_totals():
+    grand_total = 0
+
+    for order in orders:
+        total = calculate_total(order)
+        grand_total = grand_total + total
+
+        print("Order", order["id"], "-", order["customer"],
+              "- $" + str(round(total, 2)))
+
+    print("Grand total: $" + str(round(grand_total, 2)))
+    print("Average order: $" + str(round(grand_total / len(orders), 2)))
 
 # ---------- Receipts ----------
-print()
-print("--- Receipts ---")
-for o in orders:
-    print("Ship to:", o["customer"], ",", o["address"])
+def print_receipts():
+    print()
+    print("--- Receipts ---")
+
+    for order in orders:
+        print("Ship to:", order["customer"], ",", order["address"])
 
 # ---------- Low stock report ----------
-print()
-print("--- Low Stock ---")
-found = False
-for i in range(len(inventory)):
-    if inventory[i]["stock"] < inventory[i]["reorder_at"]:
-        print("REORDER:", inventory[i]["item"], "- only", inventory[i]["stock"], "left")
-        found = True
-if not found:
-    print("All stock levels look fine.")
+def low_stock():
+    print()
+    print("___ Low Stock ___")
+
+    found = False
+
+    for product in inventory:
+        if product["stock"] < product["reorder_at"]:
+            print("REORDER:", product["item"],
+                  "- only", product["stock"], "left")
+            found = True
+
+    if not found:
+        print("All stock levels look fine.")
+
+
+daily_totals()
+print_receipts()
+low_stock()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
