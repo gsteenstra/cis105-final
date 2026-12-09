@@ -83,6 +83,18 @@ daily_totals()
 print_receipts()
 low_stock()
 
+# Customer Search Example
+print()
+print("--- Customer Search ---")
+
+search_results = find_orders("Cara")
+
+for order in search_results:
+    print("Order:", order["id"])
+    print("Customer:", order["customer"])
+    print("Item:", order["item"])
+    print("Total: $" + str(round(calculate_total(order), 2)))
+
 
 
 
