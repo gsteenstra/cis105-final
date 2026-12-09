@@ -68,6 +68,16 @@ def low_stock():
     if not found:
         print("All stock levels look fine.")
 
+# ---------- Search for orders -----------
+def find_orders(customer):
+    matching_orders = []
+
+    for order in orders:
+        if customer.lower() in order["customer"].lower():
+            matching_orders.append(order)
+
+    return matching_orders
+
 
 daily_totals()
 print_receipts()
